@@ -45,6 +45,7 @@ export interface Episode {
 
 export interface SeasonDetails {
   episodes: Episode[];
+  aggregate_credits: { cast: AggregateCastMember[] };
 }
 
 export interface AggregateRole {
@@ -84,7 +85,6 @@ export interface TvShowDetails extends MediaBase {
   last_episode_to_air: EpisodeSummary | null;
   next_episode_to_air: EpisodeSummary | null;
   content_ratings: { results: ContentRating[] };
-  aggregate_credits: { cast: AggregateCastMember[] };
   videos: VideoList;
   recommendations: TvShowList;
 }
