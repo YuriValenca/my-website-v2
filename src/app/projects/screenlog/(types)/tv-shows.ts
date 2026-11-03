@@ -54,6 +54,7 @@ export interface AggregateRole {
 
 export interface AggregateCastMember extends Omit<CastMember, "character"> {
   roles: AggregateRole[];
+  total_episode_count: number;
 }
 
 export interface TvShow extends MediaBase {
