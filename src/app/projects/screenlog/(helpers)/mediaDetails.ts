@@ -1,6 +1,8 @@
 import { formatCompactCurrency, formatDate } from "@/shared/utils/stringUtils";
-import { CrewMember, MovieDetails, MovieSummary, VideoList } from "../(types)/movies";
-import { Creator, EpisodeSummary, TvShowDetails, TvShowSummary } from "../(types)/tv-shows";
+import { CastMember, CrewMember, MovieDetails, MovieSummary, VideoList } from "../(types)/movies";
+import {
+  AggregateCastMember, AggregateRole, Creator, EpisodeSummary, TvShowDetails, TvShowSummary,
+} from "../(types)/tv-shows";
 import { screenlogRoutes } from "./routes";
 
 export interface DetailStat {
@@ -116,7 +118,14 @@ const getKeyCrew = (crew: CrewMember[], creators: Creator[] = []): KeyCrewMember
   return [...people.values()].slice(0, KEY_CREW_LIMIT);
 };
 
-export const toMovieCard = (movie: MovieSummary): MediaCardData => ({
+const getMainCharacter = (roles: AggregateRole[]) =>
+  [...roles].sort((a, b) => b.episode_count - a.episode_count)[0]?.character ?? "";
+
+// TV `credits` only covers the latest season, so the cast comes from the aggregate over every season
+const getTvShowCast = (cast: AggregateCastMember[]): CastMember[] =>
+  cast.map(({ roles, ...member }) => ({ ...member, character: getMainCharacter(roles) }));
+
+export const toMovieCard =(movie: MovieSummary): MediaCardData => ({
   id: movie.id,
   title: movie.title,
   posterPath: movie.poster_path,
@@ -146,6 +155,7 @@ export const getMediaSections = (data: MovieDetails | TvShowDetails, isTVShow: b
     return {
       certification: getTvShowCertification(tvShow),
       stats: getTvShowStats(tvShow),
+      cast: getTvShowCast(tvShow.aggregate_credits?.cast ?? []),
       keyCrew: getKeyCrew(tvShow.credits.crew, tvShow.created_by),
       recommendations: (tvShow.recommendations?.results ?? []).map(toTvShowCard),
     };
@@ -155,6 +165,7 @@ export const getMediaSections = (data: MovieDetails | TvShowDetails, isTVShow: b
   return {
     certification: getMovieCertification(movie),
     stats: getMovieStats(movie),
+    cast: movie.credits.cast,
     keyCrew: getKeyCrew(movie.credits.crew),
     recommendations: (movie.recommendations?.results ?? []).map(toMovieCard),
   };

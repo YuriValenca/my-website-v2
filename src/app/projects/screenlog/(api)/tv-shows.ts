@@ -23,7 +23,7 @@ const getPopularTvShows = (page = 1) => tmdbFetch<TvShowList>("/tv/popular", { p
 
 const getTvShow = (id: number) =>
   tmdbFetch<TvShowDetails>(`/tv/${id}`, {
-    append_to_response: "credits,videos,recommendations,content_ratings",
+    append_to_response: "credits,aggregate_credits,videos,recommendations,content_ratings",
   });
 
 export {
