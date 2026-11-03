@@ -59,7 +59,7 @@ const MediaDetails = ({ id, isTVShow = false }: MediaDetailsProps) => {
   if (isLoading) return <Spinner />;
   if (!data) return null;
 
-  const { certification, stats, keyCrew, recommendations } = getMediaSections(data, isTVShow);
+  const { certification, stats, cast, keyCrew, recommendations } = getMediaSections(data, isTVShow);
   const trailerUrl = getTrailerUrl(data.videos);
   const hasStats = stats.length >= MIN_STATS_TO_SHOW;
 
@@ -119,9 +119,9 @@ const MediaDetails = ({ id, isTVShow = false }: MediaDetailsProps) => {
           }
         </OverviewRow>
       }
-      {data.credits.cast.length > 0 &&
+      {cast.length > 0 &&
         <DetailSection title="Cast">
-          <CastList cast={data.credits.cast} />
+          <CastList cast={cast} />
         </DetailSection>
       }
       {keyCrew.length > 0 &&

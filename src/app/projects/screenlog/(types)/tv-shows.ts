@@ -1,4 +1,4 @@
-import { MediaBase, VideoList } from "./movies";
+import { CastMember, MediaBase, VideoList } from "./movies";
 
 export interface Network {
   id: number;
@@ -20,6 +20,15 @@ export interface EpisodeSummary {
 export interface ContentRating {
   iso_3166_1: string;
   rating: string;
+}
+
+export interface AggregateRole {
+  character: string;
+  episode_count: number;
+}
+
+export interface AggregateCastMember extends Omit<CastMember, "character"> {
+  roles: AggregateRole[];
 }
 
 export interface TvShow extends MediaBase {
@@ -48,6 +57,7 @@ export interface TvShowDetails extends MediaBase {
   last_episode_to_air: EpisodeSummary | null;
   next_episode_to_air: EpisodeSummary | null;
   content_ratings: { results: ContentRating[] };
+  aggregate_credits: { cast: AggregateCastMember[] };
   videos: VideoList;
   recommendations: TvShowList;
 }
