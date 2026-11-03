@@ -1,7 +1,9 @@
 "use client";
 
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { getTvGenres, getTvShow, getLatestTvShows, getPopularTvShows, getTopRatedTvShows } from "../(api)/tv-shows";
+import {
+  getTvGenres, getTvShow, getTvSeason, getLatestTvShows, getPopularTvShows, getTopRatedTvShows,
+} from "../(api)/tv-shows";
 
 export function useGetTvGenres() {
   return useQuery({
@@ -36,6 +38,13 @@ export function useGetTvShow(id: number, enabled: boolean = true) {
     queryKey: ["tv-shows", id],
     queryFn: () => getTvShow(id),
     enabled,
+  });
+}
+
+export function useGetTvSeason(id: number, seasonNumber: number) {
+  return useQuery({
+    queryKey: ["tv-shows", id, "season", seasonNumber],
+    queryFn: () => getTvSeason(id, seasonNumber),
   });
 }
 

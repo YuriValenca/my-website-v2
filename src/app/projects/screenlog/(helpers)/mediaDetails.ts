@@ -1,7 +1,7 @@
 import { formatCompactCurrency, formatDate } from "@/shared/utils/stringUtils";
 import { CastMember, CrewMember, MovieDetails, MovieSummary, VideoList } from "../(types)/movies";
 import {
-  AggregateCastMember, AggregateRole, Creator, EpisodeSummary, TvShowDetails, TvShowSummary,
+  AggregateCastMember, AggregateRole, Creator, EpisodeSummary, Season, TvShowDetails, TvShowSummary,
 } from "../(types)/tv-shows";
 import { screenlogRoutes } from "./routes";
 
@@ -33,6 +33,7 @@ export interface MediaCardData {
 }
 
 const CERTIFICATION_REGION = "US";
+export const SPECIALS_SEASON = 0;
 const KEY_CREW_LIMIT = 6;
 export const KEY_JOBS = [
   "Director",
@@ -125,6 +126,15 @@ const getMainCharacter = (roles: AggregateRole[]) =>
 const getTvShowCast = (cast: AggregateCastMember[]): CastMember[] =>
   cast.map(({ roles, ...member }) => ({ ...member, character: getMainCharacter(roles) }));
 
+// TMDB lists Specials first and includes announced seasons with no episodes yet
+const getSelectableSeasons = (seasons: Season[] = []) => {
+  const withEpisodes = seasons.filter(({ episode_count }) => episode_count > 0);
+  return [
+    ...withEpisodes.filter(({ season_number }) => season_number !== SPECIALS_SEASON),
+    ...withEpisodes.filter(({ season_number }) => season_number === SPECIALS_SEASON),
+  ];
+};
+
 export const toMovieCard =(movie: MovieSummary): MediaCardData => ({
   id: movie.id,
   title: movie.title,
@@ -157,6 +167,7 @@ export const getMediaSections = (data: MovieDetails | TvShowDetails, isTVShow: b
       stats: getTvShowStats(tvShow),
       cast: getTvShowCast(tvShow.aggregate_credits?.cast ?? []),
       keyCrew: getKeyCrew(tvShow.credits.crew, tvShow.created_by),
+      seasons: getSelectableSeasons(tvShow.seasons),
       recommendations: (tvShow.recommendations?.results ?? []).map(toTvShowCard),
     };
   }
@@ -167,6 +178,7 @@ export const getMediaSections = (data: MovieDetails | TvShowDetails, isTVShow: b
     stats: getMovieStats(movie),
     cast: movie.credits.cast,
     keyCrew: getKeyCrew(movie.credits.crew),
+    seasons: [],
     recommendations: (movie.recommendations?.results ?? []).map(toMovieCard),
   };
 };

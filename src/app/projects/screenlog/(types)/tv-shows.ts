@@ -22,6 +22,31 @@ export interface ContentRating {
   rating: string;
 }
 
+export interface Season {
+  id: number;
+  name: string;
+  season_number: number;
+  episode_count: number;
+  air_date: string | null;
+  overview: string;
+}
+
+export interface Episode {
+  id: number;
+  name: string;
+  episode_number: number;
+  air_date: string | null;
+  runtime: number | null;
+  still_path: string | null;
+  overview: string;
+  vote_average: number;
+  vote_count: number;
+}
+
+export interface SeasonDetails {
+  episodes: Episode[];
+}
+
 export interface AggregateRole {
   character: string;
   episode_count: number;
@@ -54,6 +79,7 @@ export interface TvShowDetails extends MediaBase {
   original_language: string;
   networks: Network[];
   created_by: Creator[];
+  seasons: Season[];
   last_episode_to_air: EpisodeSummary | null;
   next_episode_to_air: EpisodeSummary | null;
   content_ratings: { results: ContentRating[] };
