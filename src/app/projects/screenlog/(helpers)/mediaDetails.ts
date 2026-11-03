@@ -34,6 +34,8 @@ export interface MediaCardData {
 
 const CERTIFICATION_REGION = "US";
 export const SPECIALS_SEASON = 0;
+// TMDB numbers a show's regular cast from 0 and its guest stars from 500 up
+const AGGREGATE_GUEST_ORDER = 500;
 const KEY_CREW_LIMIT = 6;
 export const KEY_JOBS = [
   "Director",
@@ -122,9 +124,23 @@ const getKeyCrew = (crew: CrewMember[], creators: Creator[] = []): KeyCrewMember
 const getMainCharacter = (roles: AggregateRole[]) =>
   [...roles].sort((a, b) => b.episode_count - a.episode_count)[0]?.character ?? "";
 
+const byOrder = (a: { order: number }, b: { order: number }) => a.order - b.order;
+
+const isRegular = ({ order }: AggregateCastMember) => order < AGGREGATE_GUEST_ORDER;
+
+const byEpisodeCount = (a: AggregateCastMember, b: AggregateCastMember) =>
+  b.total_episode_count - a.total_episode_count || byOrder(a, b);
+
+// TMDB orders guests by first appearance, which would fill the list with one-episode guests from season 1,
+// and pure episode count ranks long-running extras (e.g. House's nurse) above the main cast
+const sortTvShowCast = (cast: AggregateCastMember[]) => [
+  ...cast.filter(isRegular).sort(byEpisodeCount),
+  ...cast.filter((member) => !isRegular(member)).sort(byEpisodeCount),
+];
+
 // TV `credits` only covers the latest season, so the cast comes from the aggregate over every season
 const getTvShowCast = (cast: AggregateCastMember[]): CastMember[] =>
-  cast.map(({ roles, ...member }) => ({ ...member, character: getMainCharacter(roles) }));
+  sortTvShowCast(cast).map(({ roles, ...member }) => ({ ...member, character: getMainCharacter(roles) }));
 
 // TMDB lists Specials first and includes announced seasons with no episodes yet
 const getSelectableSeasons = (seasons: Season[] = []) => {
@@ -176,7 +192,7 @@ export const getMediaSections = (data: MovieDetails | TvShowDetails, isTVShow: b
   return {
     certification: getMovieCertification(movie),
     stats: getMovieStats(movie),
-    cast: movie.credits.cast,
+    cast: [...movie.credits.cast].sort(byOrder),
     keyCrew: getKeyCrew(movie.credits.crew),
     seasons: [],
     recommendations: (movie.recommendations?.results ?? []).map(toMovieCard),
