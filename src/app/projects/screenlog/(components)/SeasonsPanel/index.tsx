@@ -2,12 +2,13 @@ import { useState } from "react";
 import Spinner from "@/shared/components/Spinner";
 import { formatDate } from "@/shared/utils/stringUtils";
 import { useGetTvSeason } from "../../(hooks)/useTVShows";
-import { SPECIALS_SEASON } from "../../(helpers)/mediaDetails";
+import { getSeasonCast, SPECIALS_SEASON } from "../../(helpers)/mediaDetails";
 import { Season } from "../../(types)/tv-shows";
+import CastList from "../CastList";
 import DetailSection from "../DetailSection";
 import SegmentedControl from "../SegmentedControl";
 import EpisodeCard from "./EpisodeCard";
-import { EpisodeList, SeasonOverview, SeasonSummary } from "./style";
+import { EpisodeList, SeasonBlock, SeasonBlockTitle, SeasonOverview, SeasonSummary } from "./style";
 
 interface SeasonsPanelProps {
   tvShowId: number;
@@ -28,13 +29,26 @@ const SeasonsPanel = ({ tvShowId, seasons }: SeasonsPanelProps) => {
 
   const season = seasons.find(({ season_number }) => season_number === seasonNumber) ?? seasons[0];
 
-  const renderEpisodes = () => {
-    if (isLoading) return <Spinner />;
+  const renderSeasonContent = () => {
+    if (isLoading || !data) return <Spinner />;
+
+    const cast = getSeasonCast(data.aggregate_credits?.cast ?? []);
 
     return (
-      <EpisodeList>
-        {data?.episodes.map((episode) => <EpisodeCard key={episode.id} episode={episode} />)}
-      </EpisodeList>
+      <>
+        {cast.length > 0 &&
+          <SeasonBlock>
+            <SeasonBlockTitle>Season cast</SeasonBlockTitle>
+            <CastList cast={cast} />
+          </SeasonBlock>
+        }
+        <SeasonBlock>
+          <SeasonBlockTitle>Episodes</SeasonBlockTitle>
+          <EpisodeList>
+            {data.episodes.map((episode) => <EpisodeCard key={episode.id} episode={episode} />)}
+          </EpisodeList>
+        </SeasonBlock>
+      </>
     );
   };
 
@@ -52,7 +66,7 @@ const SeasonsPanel = ({ tvShowId, seasons }: SeasonsPanelProps) => {
     >
       <SeasonSummary>{getSeasonSummary(season)}</SeasonSummary>
       {season.overview && <SeasonOverview>{season.overview}</SeasonOverview>}
-      {renderEpisodes()}
+      {renderSeasonContent()}
     </DetailSection>
   );
 };

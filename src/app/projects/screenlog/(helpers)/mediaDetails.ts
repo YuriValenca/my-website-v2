@@ -131,16 +131,15 @@ const isRegular = ({ order }: AggregateCastMember) => order < AGGREGATE_GUEST_OR
 const byEpisodeCount = (a: AggregateCastMember, b: AggregateCastMember) =>
   b.total_episode_count - a.total_episode_count || byOrder(a, b);
 
-// TMDB orders guests by first appearance, which would fill the list with one-episode guests from season 1,
+// TMDB orders guests by first appearance, which would fill the list with one-episode guests from the first episodes,
 // and pure episode count ranks long-running extras (e.g. House's nurse) above the main cast
-const sortTvShowCast = (cast: AggregateCastMember[]) => [
+const sortSeasonCast = (cast: AggregateCastMember[]) => [
   ...cast.filter(isRegular).sort(byEpisodeCount),
   ...cast.filter((member) => !isRegular(member)).sort(byEpisodeCount),
 ];
 
-// TV `credits` only covers the latest season, so the cast comes from the aggregate over every season
-const getTvShowCast = (cast: AggregateCastMember[]): CastMember[] =>
-  sortTvShowCast(cast).map(({ roles, ...member }) => ({ ...member, character: getMainCharacter(roles) }));
+export const getSeasonCast = (cast: AggregateCastMember[]): CastMember[] =>
+  sortSeasonCast(cast).map(({ roles, ...member }) => ({ ...member, character: getMainCharacter(roles) }));
 
 // TMDB lists Specials first and includes announced seasons with no episodes yet
 const getSelectableSeasons = (seasons: Season[] = []) => {
@@ -181,7 +180,7 @@ export const getMediaSections = (data: MovieDetails | TvShowDetails, isTVShow: b
     return {
       certification: getTvShowCertification(tvShow),
       stats: getTvShowStats(tvShow),
-      cast: getTvShowCast(tvShow.aggregate_credits?.cast ?? []),
+      cast: [],
       keyCrew: getKeyCrew(tvShow.credits.crew, tvShow.created_by),
       seasons: getSelectableSeasons(tvShow.seasons),
       recommendations: (tvShow.recommendations?.results ?? []).map(toTvShowCard),
