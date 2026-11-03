@@ -18,6 +18,7 @@ import KeyCrew from "../KeyCrew";
 import DetailSection from "../DetailSection";
 import DetailStats from "../DetailStats";
 import MediaCarousel from "../MediaCarousel";
+import SeasonsPanel from "../SeasonsPanel";
 import {
   ActionsWrapper, BackdropFade, BackdropImage, BackdropWrapper, Certification, HeroSection,
   InfoWrapper, MediaDetailWrapper, MediaTitle, OverviewContent, OverviewRow, PosterImage, RatingCount,
@@ -59,7 +60,7 @@ const MediaDetails = ({ id, isTVShow = false }: MediaDetailsProps) => {
   if (isLoading) return <Spinner />;
   if (!data) return null;
 
-  const { certification, stats, cast, keyCrew, recommendations } = getMediaSections(data, isTVShow);
+  const { certification, stats, cast, keyCrew, seasons, recommendations } = getMediaSections(data, isTVShow);
   const trailerUrl = getTrailerUrl(data.videos);
   const hasStats = stats.length >= MIN_STATS_TO_SHOW;
 
@@ -128,6 +129,9 @@ const MediaDetails = ({ id, isTVShow = false }: MediaDetailsProps) => {
         <DetailSection title="Key crew">
           <KeyCrew crew={keyCrew} />
         </DetailSection>
+      }
+      {seasons.length > 0 &&
+        <SeasonsPanel key={data.id} tvShowId={data.id} seasons={seasons} />
       }
       {recommendations.length > 0 &&
         <DetailSection title="More like this">

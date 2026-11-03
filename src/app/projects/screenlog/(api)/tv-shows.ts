@@ -1,5 +1,5 @@
 import { Genre } from "../(types)/movies";
-import { TvShowDetails, TvShowList } from "../(types)/tv-shows";
+import { SeasonDetails, TvShowDetails, TvShowList } from "../(types)/tv-shows";
 import { tmdbFetch } from "./tmdbClient";
 
 async function getTvGenres(): Promise<Genre[]> {
@@ -26,10 +26,14 @@ const getTvShow = (id: number) =>
     append_to_response: "credits,aggregate_credits,videos,recommendations,content_ratings",
   });
 
+const getTvSeason = (id: number, seasonNumber: number) =>
+  tmdbFetch<SeasonDetails>(`/tv/${id}/season/${seasonNumber}`);
+
 export {
   getTvGenres,
   getLatestTvShows,
   getTopRatedTvShows,
   getPopularTvShows,
   getTvShow,
+  getTvSeason,
 };
