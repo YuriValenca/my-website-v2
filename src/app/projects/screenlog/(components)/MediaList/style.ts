@@ -34,7 +34,9 @@ export const CategoryTabs = styled.nav`
   }
 `;
 
-export const CategoryTab = styled(Link)<{ isActive: boolean }>`
+export const CategoryTab = styled(Link, {
+  shouldForwardProp: (prop) => prop !== "isActive",
+})<{ isActive: boolean }>`
   flex-shrink: 0;
   padding-bottom: ${theme.spacing.small};
   border-bottom: 2px solid ${({ isActive }) => (isActive ? theme.colors.accent.blue : "transparent")};
