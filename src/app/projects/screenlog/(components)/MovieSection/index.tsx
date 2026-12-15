@@ -1,8 +1,9 @@
 import { ReactNode } from "react";
 import { MovieList } from "../../(types)/movies";
 import { toMovieCard } from "../../(helpers)/mediaDetails";
+import BackIcon from "../../../../../shared/assets/icons/backIcon.svg";
 import MediaCarousel from "../MediaCarousel";
-import { SectionBadge, SectionHeader, SectionTitle, SectionWrapper } from "./style";
+import { SectionBadge, SectionHeader, SectionTitle, SectionWrapper, SeeAllLink } from "./style";
 
 interface MovieSectionProps {
   title: string;
@@ -24,6 +25,10 @@ const MovieSection = ({ title, badge, badgeIcon, badgeColor, seeAllHref, data }:
           {badgeIcon}
           {badge}
         </SectionBadge>
+        <SeeAllLink href={seeAllHref}>
+          See all
+          <BackIcon />
+        </SeeAllLink>
       </SectionHeader>
       <MediaCarousel items={data.results.map(toMovieCard)} isTVShow={false} seeAllHref={seeAllHref} />
     </SectionWrapper>
