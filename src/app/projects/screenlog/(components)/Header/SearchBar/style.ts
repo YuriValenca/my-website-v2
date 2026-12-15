@@ -80,4 +80,10 @@ export const SeeAllItem = styled.li`
   &:hover {
     background: ${theme.colors.background.surfaceHover};
   }
+
+  svg {
+    width: ${theme.spacing.default};
+    height: ${theme.spacing.default};
+    flex-shrink: 0;
+  }
 `;

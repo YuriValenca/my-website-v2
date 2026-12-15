@@ -13,13 +13,6 @@ export const HeaderWrapper = styled.header`
   background-color: ${theme.colors.background.surface};
   height: ${theme.spacing.huge};
 
-  svg {
-    width: ${theme.spacing.medium};
-    height: ${theme.spacing.medium};
-    flex-shrink: 0;
-    cursor: pointer;
-  }
-
   @media (max-width: ${theme.breakpoints.lg}) {
     height: ${theme.spacing.xxxlarge};
   }
@@ -32,6 +25,7 @@ export const HeaderWrapper = styled.header`
 export const OptionsContainer = styled.div`
   display: flex;
   flex-direction: row;
+  align-items: center;
   gap: ${theme.spacing.medium};
 `;
 
@@ -52,4 +46,11 @@ export const SearchContainer = styled.div`
   display: flex;
   align-items: center;
   gap: ${theme.spacing.default};
+
+  > svg {
+    width: ${theme.spacing.medium};
+    height: ${theme.spacing.medium};
+    flex-shrink: 0;
+    cursor: pointer;
+  }
 `;

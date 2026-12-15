@@ -1,41 +1,99 @@
 import { theme } from "@/shared/theme/theme";
 import styled from "@emotion/styled";
+import Link from "next/link";
 
+const focusRing = `
+  &:focus-visible {
+    outline: 2px solid ${theme.colors.border.focus};
+    outline-offset: -2px;
+  }
+`;
 
-export const HeaderOptionWrapper = styled.button`
+export const HeaderOptionWrapper = styled.div`
   position: relative;
-  background-color: transparent;
-  color: ${theme.colors.text.primary};
-  cursor: pointer;
 `;
 
-export const OptionsList = styled.div`
-  position: absolute;
+export const OptionTrigger = styled.button<{ isOpen: boolean, isActive: boolean }>`
   display: flex;
-  flex-direction: column;
-  top: 87.5%;
-  width: ${theme.spacing[100]};
-  left: -${theme.spacing.micro};
-  background-color: ${theme.colors.neutral.gray100};
-  border-radius: ${theme.borderRadius.small};
-  padding: ${theme.spacing.none};
-  min-width: 100%;
-  z-index: 3;
-  overflow: hidden;
+  align-items: center;
+  gap: ${theme.spacing.micro};
+  padding: ${theme.spacing.micro} ${theme.spacing.none};
+  border: none;
+  background-color: transparent;
+  font-family: ${theme.fontFamily.noto};
+  font-size: ${theme.fontSize.normal};
+  color: ${({ isActive }) => (isActive ? theme.colors.accent.blue : theme.colors.text.primary)};
+  cursor: pointer;
+  ${focusRing};
+
+  svg {
+    width: ${theme.spacing.small};
+    height: ${theme.spacing.small};
+    transform: rotate(${({ isOpen }) => (isOpen ? "90deg" : "-90deg")});
+    transition: transform 0.2s ease;
+  }
 `;
 
-export const OptionItem = styled.a`
-  width: 100%;
-  padding: ${theme.spacing.micro} ${theme.spacing.xsmall};
-  background-color: transparent;
-  border: none;
-  font-size: ${theme.fontSize.sm};
-  color: ${theme.colors.text.dark};
-  cursor: pointer;
-  text-align: left;
-  transition: background-color 0.2s ease-in-out;
+export const OptionsList = styled.ul`
+  position: absolute;
+  top: 100%;
+  left: -${theme.spacing.small};
+  z-index: 3;
+  width: 260px;
+  margin: ${theme.spacing.none};
+  padding: ${theme.spacing.micro} ${theme.spacing.none};
+  list-style: none;
+  background-color: ${theme.colors.background.surface};
+  border: 1px solid ${theme.colors.border.default};
+  border-radius: ${theme.borderRadius.medium};
+`;
+
+const menuItem = `
+  display: flex;
+  align-items: center;
+  gap: ${theme.spacing.xsmall};
+  padding: ${theme.spacing.xsmall} ${theme.spacing.small};
+  font-family: ${theme.fontFamily.noto};
+  font-size: ${theme.fontSize.md};
+  text-decoration: none;
+  transition: background-color 0.15s ease;
 
   &:hover {
-    background-color: ${theme.colors.neutral.gray300};
+    background-color: ${theme.colors.background.surfaceHover};
   }
+
+  svg {
+    width: ${theme.spacing.default};
+    height: ${theme.spacing.default};
+    flex-shrink: 0;
+  }
+
+  ${focusRing};
+`;
+
+export const OptionItem = styled(Link, {
+  shouldForwardProp: (prop) => prop !== "isCurrent",
+})<{ isCurrent: boolean }>`
+  ${menuItem};
+  color: ${({ isCurrent }) => (isCurrent ? theme.colors.accent.blue : theme.colors.text.primary)};
+  background-color: ${({ isCurrent }) => (isCurrent ? theme.colors.accent.blueSoft : "transparent")};
+`;
+
+export const BrowseAllItem = styled(Link)`
+  ${menuItem};
+  margin-top: ${theme.spacing.micro};
+  padding-block: ${theme.spacing.small};
+  border-top: 1px solid ${theme.colors.border.default};
+  color: ${theme.colors.text.primary};
+`;
+
+export const BrowseAllText = styled.span`
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+`;
+
+export const BrowseAllHint = styled.span`
+  font-size: ${theme.fontSize.xsm};
+  color: ${theme.colors.text.secondary};
 `;
