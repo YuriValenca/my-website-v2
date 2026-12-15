@@ -73,7 +73,7 @@ const ScreenlogHeader = () => {
               { text: "On the air", to: screenlogRoutes.list("tv-shows", "now-playing"), icon: <TVIcon /> },
               { text: "Top rated", to: screenlogRoutes.list("tv-shows", "top-rated"), icon: <TrophyIcon /> },
             ]}
-            browseAll={{ text: "Browse all shows", to: screenlogRoutes.list("tv-shows", "popular") }}
+            browseAll={{ text: "Browse all TV shows", to: screenlogRoutes.list("tv-shows", "popular") }}
           />
         </OptionsContainer>
         <SearchContainer ref={searchContainerRef}>
