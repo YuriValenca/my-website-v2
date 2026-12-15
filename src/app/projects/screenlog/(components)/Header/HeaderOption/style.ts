@@ -9,8 +9,13 @@ const focusRing = `
   }
 `;
 
+// On narrow screens the menu anchors to the header instead, so the right-hand trigger can't push it off-screen
 export const HeaderOptionWrapper = styled.div`
   position: relative;
+
+  @media (max-width: ${theme.breakpoints.sm}) {
+    position: static;
+  }
 `;
 
 export const OptionTrigger = styled.button<{ isOpen: boolean, isActive: boolean }>`
@@ -46,6 +51,12 @@ export const OptionsList = styled.ul`
   background-color: ${theme.colors.background.surface};
   border: 1px solid ${theme.colors.border.default};
   border-radius: ${theme.borderRadius.medium};
+
+  @media (max-width: ${theme.breakpoints.sm}) {
+    left: 6%;
+    right: 6%;
+    width: auto;
+  }
 `;
 
 const menuItem = `
