@@ -5,6 +5,7 @@ import { useGetPerson } from "../../(hooks)/usePeople";
 import { getBiographyText, getLifeSummary, getPersonSections, getRoleLabel } from "../../(helpers)/personDetails";
 import DetailSection from "../DetailSection";
 import DetailStats from "../DetailStats";
+import EmptyState from "../EmptyState";
 import MediaCarousel from "../MediaCarousel";
 import PersonBiography from "./PersonBiography";
 import PersonFilmography from "./PersonFilmography";
@@ -19,10 +20,18 @@ interface PersonDetailsProps {
 const STATS_COLUMNS = 3;
 
 const PersonDetails = ({ id }: PersonDetailsProps) => {
-  const { data, isLoading } = useGetPerson(id);
+  const { data, isLoading, refetch } = useGetPerson(id);
 
   if (isLoading) return <Spinner />;
-  if (!data) return null;
+  if (!data) {
+    return (
+      <EmptyState
+        title="Couldn't load this person"
+        message="They may have been removed from TMDB, or the connection failed."
+        action={{ label: "Try again", onClick: () => refetch() }}
+      />
+    );
+  }
 
   const { stats, knownFor, filmography } = getPersonSections(data);
   const lifeSummary = getLifeSummary(data);

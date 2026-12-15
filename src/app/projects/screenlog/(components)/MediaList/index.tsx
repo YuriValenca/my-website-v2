@@ -9,6 +9,7 @@ import { useBreakpoint } from "@/shared/hooks/useBreakpoint";
 import { formatDate } from "@/shared/utils/stringUtils";
 import { DiscoverFilters, getCategoryFilters, toFilterSearchParams } from "../../(helpers)/discoverFilters";
 import DiscoverFiltersPanel from "../DiscoverFiltersPanel";
+import EmptyState from "../EmptyState";
 import { TOP_RATED_MIN_VOTES } from "../../(api)/movies";
 import { TOP_RATED_TV_MIN_VOTES } from "../../(api)/tv-shows";
 import { flattenUniqueItems, useMediaList } from "../../(hooks)/useMediaList";
@@ -74,7 +75,9 @@ const MediaList = ({ mediaType, category, filters }: MediaListProps) => {
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [isFiltersModalOpen, setIsFiltersModalOpen] = useState(false);
   const getGenreNames = useGenreNames(mediaType === "tv-shows");
-  const { data, isLoading, isError, fetchNextPage, hasNextPage, isFetchingNextPage } = useMediaList(mediaType, filters);
+  const {
+    data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage,
+  } = useMediaList(mediaType, filters);
   const sentinelRef = useInfiniteScroll(fetchNextPage, hasNextPage && !isFetchingNextPage);
 
   const copy = LIST_COPY[mediaType];
@@ -99,8 +102,26 @@ const MediaList = ({ mediaType, category, filters }: MediaListProps) => {
 
   const renderResults = () => {
     if (isLoading) return <Spinner />;
-    // TODO: Swap for the EmptyState planned in P1
-    if (isError) return <div>Error</div>;
+
+    if (isError) {
+      return (
+        <EmptyState
+          title={`Couldn't load these ${copy.noun}`}
+          message="Something went wrong while reaching TMDB."
+          action={{ label: "Try again", onClick: () => refetch() }}
+        />
+      );
+    }
+
+    if (items.length === 0) {
+      return (
+        <EmptyState
+          title={`No ${copy.noun} match these filters`}
+          message="Try removing a few filters or widening the ranges."
+          action={{ label: "Reset filters", onClick: () => searchWith(getCategoryFilters(mediaType, category)) }}
+        />
+      );
+    }
 
     if (viewMode === "list") {
       return (
