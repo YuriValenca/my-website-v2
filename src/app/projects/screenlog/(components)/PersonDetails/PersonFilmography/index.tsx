@@ -3,11 +3,11 @@ import { formatDate } from "@/shared/utils/stringUtils";
 import { useGenreNames } from "../../../(hooks)/useGenreNames";
 import { getCreditDepartments, PersonCredit } from "../../../(helpers)/personDetails";
 import DetailSection from "../../DetailSection";
+import EmptyState from "../../EmptyState";
 import MediaListRow from "../../MediaListRow";
 import SegmentedControl from "../../SegmentedControl";
 import {
-  CompactHeading, CompactRole, CompactRow, CompactTitle, CompactType, CompactYear, CreditRows, EmptyMessage,
-  FilmographyControls,
+  CompactHeading, CompactRole, CompactRow, CompactTitle, CompactType, CompactYear, CreditRows, FilmographyControls,
 } from "./style";
 
 interface PersonFilmographyProps {
@@ -53,9 +53,20 @@ const PersonFilmography = ({ credits, mainDepartment }: PersonFilmographyProps) 
     return [posterLabel, genres.join(", ")].filter(Boolean).join(" · ");
   };
 
+  const showAllCredits = () => {
+    setMediaFilter("all");
+    setDepartment(ALL_DEPARTMENTS);
+  };
+
   const renderCredits = () => {
-    // TODO: Swap for the EmptyState planned in P1
-    if (visibleCredits.length === 0) return <EmptyMessage>No credits match these filters.</EmptyMessage>;
+    if (visibleCredits.length === 0) {
+      return (
+        <EmptyState
+          title="No credits match these filters"
+          action={{ label: "Show all credits", onClick: showAllCredits }}
+        />
+      );
+    }
 
     if (viewMode === "full") {
       return visibleCredits.map((credit) => (

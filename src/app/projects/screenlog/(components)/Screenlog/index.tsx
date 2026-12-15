@@ -12,6 +12,7 @@ import FlameIcon from "../../../../../shared/assets/icons/flameIcon.svg";
 import TrophyIcon from "../../../../../shared/assets/icons/trophyIcon.svg";
 import { randomRange } from "@/shared/utils/mathUtils";
 import MovieHighlight from "../MovieHighlight";
+import EmptyState from "../EmptyState";
 import GenreContext from "../../(context)/context";
 import { screenlogRoutes } from "../../(helpers)/routes";
 
@@ -27,7 +28,7 @@ const Screenlog = () => {
   }, [popular?.results.length]);
 
   if (isLoading) return <Spinner />;
-  if (isError) return <div>Error</div>
+  if (isError) return <EmptyState title="Couldn't load Screenlog" message="Something went wrong while reaching TMDB." />
 
   return (
     <GenreContext.Provider value={{ movieGenres, tvGenres }}>

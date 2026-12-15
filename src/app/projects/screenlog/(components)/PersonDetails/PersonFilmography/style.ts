@@ -67,9 +67,3 @@ export const CompactType = styled.span`
   text-transform: uppercase;
   color: ${theme.colors.text.secondary};
 `;
-
-export const EmptyMessage = styled.p`
-  padding-block: ${theme.spacing.medium};
-  font-size: ${theme.fontSize.normal};
-  color: ${theme.colors.text.secondary};
-`;

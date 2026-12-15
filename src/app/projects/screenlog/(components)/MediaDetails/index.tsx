@@ -17,6 +17,7 @@ import CastList from "../CastList";
 import KeyCrew from "../KeyCrew";
 import DetailSection from "../DetailSection";
 import DetailStats from "../DetailStats";
+import EmptyState from "../EmptyState";
 import MediaCarousel from "../MediaCarousel";
 import SeasonsPanel from "../SeasonsPanel";
 import {
@@ -34,7 +35,7 @@ const MIN_STATS_TO_SHOW = 2;
 const MediaDetails = ({ id, isTVShow = false }: MediaDetailsProps) => {
   const movieQuery = useGetMovie(id, !isTVShow);
   const tvQuery = useGetTvShow(id, isTVShow);
-  const { data, isLoading } = isTVShow ? tvQuery : movieQuery;
+  const { data, isLoading, refetch } = isTVShow ? tvQuery : movieQuery;
 
   const mediaTitle = isTVShow ? (data as TvShowDetails)?.name : (data as MovieDetails)?.title;
 
@@ -58,7 +59,15 @@ const MediaDetails = ({ id, isTVShow = false }: MediaDetailsProps) => {
   };
 
   if (isLoading) return <Spinner />;
-  if (!data) return null;
+  if (!data) {
+    return (
+      <EmptyState
+        title={`Couldn't load this ${isTVShow ? "show" : "movie"}`}
+        message="It may have been removed from TMDB, or the connection failed."
+        action={{ label: "Try again", onClick: () => refetch() }}
+      />
+    );
+  }
 
   const { certification, stats, cast, keyCrew, seasons, recommendations } = getMediaSections(data, isTVShow);
   const trailerUrl = getTrailerUrl(data.videos);
