@@ -7,7 +7,7 @@ export default function Home() {
     },
     {
       name: "Screenlog",
-      description: "Explore movies and TV shows powered by TMDB. Filter by genre, year and rating, search titles and people, and dive into casts, seasons and filmographies.",
+      description: "Play with highly customizable filters to find your next movie or TV show, then dive into casts, seasons and filmographies. Powered by TMDB's API.",
       liveUrl: "/projects/screenlog",
     }
   ];
