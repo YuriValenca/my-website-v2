@@ -1,5 +1,6 @@
 import styled from "@emotion/styled";
 import { theme } from "@/shared/theme/theme";
+import { canHover, HOVER_SCALE, HOVER_TRANSITION, hoverScale } from "../../(helpers)/interactions";
 
 export const Tags = styled.div`
   display: flex;
@@ -19,9 +20,13 @@ export const Tag = styled.button`
   line-height: 1.25;
   letter-spacing: 2px;
   cursor: pointer;
-  transition: opacity 0.25s ease-in-out;
+  transition: ${HOVER_TRANSITION}, opacity 0.25s ease-in-out;
 
-  :hover {
-    opacity: 0.7;
+  ${canHover} {
+    &:hover {
+      opacity: 0.7;
+    }
   }
+
+  ${hoverScale(HOVER_SCALE.default)};
 `;

@@ -1,5 +1,6 @@
 import styled from "@emotion/styled";
 import { theme } from "@/shared/theme/theme";
+import { HOVER_SCALE, HOVER_TRANSITION, hoverScale } from "../../(helpers)/interactions";
 import TmdbImage from "../TmdbImage";
 
 export const MovieHighlightWrapper = styled.div`
@@ -24,11 +25,9 @@ export const HighlightPoster = styled(TmdbImage)`
   height: 300px;
   object-fit: cover;
   cursor: pointer;
-  transition: transform 0.3s ease;
+  transition: ${HOVER_TRANSITION};
 
-  &:hover {
-    transform: scale(1.05);
-  }
+  ${hoverScale(HOVER_SCALE.default)};
 
   @media (max-width: ${theme.breakpoints.tablet}) {
     width: 150px;
