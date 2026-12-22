@@ -2,12 +2,12 @@ export default function Home() {
   const projects = [
     {
       name: "PokéGrid",
-      description: "Try to find a Pokémon that matches the conditios on the top and left! Can you do it?",
+      description: "Try to find a Pokémon that matches the conditions on the top and left! Can you do it?",
       liveUrl: "/projects/poke-grid", 
     },
     {
       name: "Screenlog",
-      description: "Your personal corner of cinema. Log what you've watched, explore top-rated classics, and dive into the details behind every film.",
+      description: "Explore movies and TV shows powered by TMDB. Filter by genre, year and rating, search titles and people, and dive into casts, seasons and filmographies.",
       liveUrl: "/projects/screenlog",
     }
   ];
